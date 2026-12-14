@@ -5,6 +5,14 @@ extends Node
 var UNSOLVEABLE_MAX = 20
 # var UNSOLVABLE_EXAMPLE: Array[Dictionary] = [{'animal': 'bunny', 'pattern': 'hex', 'colour': 'green', 'number': 'three'}, {'animal': 'bunny', 'pattern': 'waves', 'colour': 'blue', 'number': 'two'}, {'animal': 'bunny', 'pattern': 'hex', 'colour': 'red', 'number': 'three'}, {'animal': 'bunny', 'pattern': 'hex', 'colour': 'green', 'number': 'one'}, {'animal': 'fish', 'pattern': 'waves', 'colour': 'green', 'number': 'three'}, {'animal': 'bunny', 'pattern': 'waves', 'colour': 'red', 'number': 'two'}, {'animal': 'bird', 'pattern': 'filled', 'colour': 'blue', 'number': 'one'}, {'animal': 'bunny', 'pattern': 'waves', 'colour': 'green', 'number': 'three'}, {'animal': 'bird', 'pattern': 'hex', 'colour': 'blue', 'number': 'three'}, {'animal': 'bird', 'pattern': 'hex', 'colour': 'blue', 'number': 'one'}, {'animal': 'fish', 'pattern': 'waves', 'colour': 'blue', 'number': 'two'}, {'animal': 'bird', 'pattern': 'waves', 'colour': 'red', 'number': 'three'}, {'animal': 'fish', 'pattern': 'hex', 'colour': 'green', 'number': 'one'}, {'animal': 'fish', 'pattern': 'filled', 'colour': 'red', 'number': 'one'}, {'animal': 'fish', 'pattern': 'waves', 'colour': 'red', 'number': 'three'}, {'animal': 'bunny', 'pattern': 'hex', 'colour': 'blue', 'number': 'one'}]
 
+var DECKS: Dictionary = {
+	'wes_deck': {
+		'animals': ['bird', 'bunny', 'fish'],
+		'patterns': ['hex', 'waves', 'filled'],
+		'colours': ['red', 'green', 'blue']
+	}
+}
+
 var cards: Array[Dictionary]
 
 var current_cards: Array[TextureButton]
@@ -62,9 +70,9 @@ func new_game():
 func generate_cards():
 	var deck = 'wes_deck'
 	cards = []
-	for animal in ['bird', 'bunny', 'fish']:
-		for pattern in ['hex', 'waves', 'filled']:
-			for colour in ['red', 'green', 'blue']:
+	for animal in DECKS['wes_deck'].animals:
+		for pattern in DECKS['wes_deck'].patterns:
+			for colour in DECKS['wes_deck'].colours:
 				for number in ['one', 'two', 'three']:
 					cards.append({
 						'deck': deck,
