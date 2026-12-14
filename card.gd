@@ -24,7 +24,7 @@ func update_card(c: Dictionary):
 	else:
 		card = c
 		
-		texture_normal = load("res://assets/%s_%s_%s_%s.png" % [c.animal, c.pattern, c.colour, c.number])
+		texture_normal = load("res://assets/%s/%s_%s_%s_%s.png" % [c.deck, c.animal, c.pattern, c.colour, c.number])
 		
 		$CardUpdateTimer.start()
 

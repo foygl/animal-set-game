@@ -60,12 +60,14 @@ func new_game():
 	deal_cards()
 
 func generate_cards():
+	var deck = 'wes_deck'
 	cards = []
 	for animal in ['bird', 'bunny', 'fish']:
 		for pattern in ['hex', 'waves', 'filled']:
 			for colour in ['red', 'green', 'blue']:
 				for number in ['one', 'two', 'three']:
 					cards.append({
+						'deck': deck,
 						'animal': animal,
 						'pattern': pattern,
 						'colour': colour,
